@@ -1,9 +1,10 @@
 import React from 'react'
-import Navbar from '../../component/Navbar'
+import Navbar from '../components/Navbar'
+import { Link } from 'react-router-dom'
 
-const OwnerRegistration = () => {
+export const AdminLogin = () => {
   return (
-
+    
     <div className='bg-primary-subtle' style={{ overflowX: 'hidden', height: "100vh" }}>
         <Navbar/>
         <div className="container mt-5 ">
@@ -21,11 +22,11 @@ const OwnerRegistration = () => {
        borderBottomLeftRadius: "0.5rem"
      }}>
   
-      <h2 className="text-center mb-4 d-none d-lg-block fw-bold">Owner Registration</h2>
+      <h2 className="text-center mb-4 d-none d-lg-block fw-bold">Admin Login</h2>
          <div className="text-center mb-4">
                      <img src="src/assets/protection.png" alt="Registration Illustration" className="img-fluid mb-3" style={{ maxWidth: "220px" }} />
           </div>
-          <p className="text-center px-3 d-none d-lg-block">Register your driving school securely and start managing students with ease.</p>
+          <p className="text-center px-3 d-none d-lg-block">Login your driving school securely and start managing students with ease.</p>
 </div>
 
 
@@ -37,52 +38,49 @@ const OwnerRegistration = () => {
        borderTopLeftRadius: "0.5rem",
        borderBottomLeftRadius: "0.5rem"
      }}>
-   <h2 className="text-center mb-4 fw-bold">Owner Registration</h2>
+   <h2 className="text-center mb-4 fw-bold">Admin Login</h2>
   <div className="text-center mb-4">
     <img src="src/assets/protection.png" 
          alt="Registration Illustration" 
          className="img-fluid mb-3" 
          style={{ maxWidth: "50px" }} />
   </div>
-    <p className="text-center px-3">Register your driving school securely and start managing students with ease.</p>
+    <p className="text-center px-3">Login your driving school securely and start managing students with ease.</p>
 </div>
 
-   <h2 className="text-center mb-4 d-none d-lg-block">Owner Registration</h2>
+   <h2 className="text-center mb-4 d-none d-lg-block">Admin Login</h2>
    
       <form>
-              <div className="mb-3">
-                <label htmlFor="ownerName" className="form-label">Owner Name</label>
-                <input type="text" className="form-control" id="ownerName" placeholder="Enter your full name" required />
-              </div>
-
-              <div className="mb-3">
+             <div className="mb-3 mt-5">
                 <label htmlFor="email" className="form-label">Email address</label>
                 <input type="email" className="form-control" id="email" placeholder="Enter your email" required />
               </div>
-
-              <div className="mb-3">
-                <label htmlFor="phone" className="form-label">Phone Number</label>
-                <input type="tel" className="form-control" id="phone" placeholder="Enter your phone number" required />
-                </div>
-
-                <div className="mb-3">
+             <div className="mb-3">
                     <label htmlFor="password" className="form-label">Password</label>
                     <input type="password" className="form-control" id="password" placeholder="Create a password" required />
-                </div>
-
-                <div className="mb-3">
-                    <label htmlFor="confirmPassword" className="form-label">Confirm Password</label>
-                    <input type="password" className="form-control" id="confirmPassword" placeholder="Confirm your password" required />
-                </div>
-
-                <div className="mb-3 form-check">
-                    <input type="checkbox" className="form-check-input" id="terms" required />
-                    <label className="form-check-label" htmlFor="terms">I agree to the terms and conditions</label>
-                </div>
-
-                <button type="submit" className="btn btn-primary w-100">Register</button>
-            </form>
               </div>
+
+            <div className='row mb-3'>
+                <div className='col-6'>
+                    <div className="form-check">
+                        <input className="form-check-input" type="checkbox" id="rememberMe" />
+                        <label className="form-check-label" htmlFor="rememberMe">
+                            Remember Me
+                        </label>
+                    </div>
+                </div>
+                <div className='col-6 text-end'>
+                    <a href="#" className="text-decoration-none">Forgot Password?</a>
+                </div>
+            </div>
+                <button type="submit" className="mt-3 btn btn-primary w-100 mb-3">Login</button>
+            </form>
+            <div className="text-center mb-3">
+                <span className="text-secondary">Don't have an account? </span>
+                <Link to="/owner-registration" className="text-decoration-none">Register</Link>
+                </div>
+              </div>
+              
             </div>
          </div>
         </div>
@@ -90,5 +88,3 @@ const OwnerRegistration = () => {
     </div>
   )
 }
-
-export default OwnerRegistration
